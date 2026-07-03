@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apple Push API Tester</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="manifest" href="manifest.json">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Push Tester">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🔔 Apple Push API Tester</h1>
+            <p class="subtitle">Test push notifications when leaving the app</p>
+        </header>
+
+        <main>
+            <!-- Timer Section -->
+            <section class="section timer-section">
+                <h2>Timer</h2>
+                <div class="timer-display">
+                    <span id="timerMinutes">00</span>:<span id="timerSeconds">00</span>
+                </div>
+                <div class="timer-controls">
+                    <input type="number" id="timerInput" min="1" max="3600" value="10" placeholder="Seconds">
+                    <button id="startBtn" class="btn btn-primary">Start</button>
+                    <button id="resetBtn" class="btn btn-secondary">Reset</button>
+                </div>
+                <p class="timer-status" id="timerStatus">Ready</p>
+            </section>
+
+            <!-- Push Configuration Section -->
+            <section class="section config-section">
+                <h2>Push Configuration</h2>
+                <div class="form-group">
+                    <label for="deviceToken">Device Token (from APNs)</label>
+                    <textarea id="deviceToken" placeholder="Paste your device token here" rows="3"></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="pushTitle">Push Title</label>
+                    <input type="text" id="pushTitle" value="Timer Complete!" placeholder="Enter notification title">
+                </div>
+                
+                <div class="form-group">
+                    <label for="pushBody">Push Body</label>
+                    <textarea id="pushBody" placeholder="Enter notification message" rows="2">Your timer has finished!</textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="serverUrl">Server Endpoint</label>
+                    <input type="url" id="serverUrl" placeholder="https://your-server.com/send-push" value="http://localhost:3000/send-push">
+                </div>
+
+                <button id="testPushBtn" class="btn btn-success">Send Test Push Now</button>
+            </section>
+
+            <!-- Status Section -->
+            <section class="section status-section">
+                <h2>Status & Logs</h2>
+                <div class="status-box" id="statusBox">
+                    <p class="status-text">Waiting for actions...</p>
+                </div>
+                <button id="clearLogsBtn" class="btn btn-small">Clear Logs</button>
+            </section>
+
+            <!-- Background Behavior Info -->
+            <section class="section info-section">
+                <h2>ℹ️ How It Works</h2>
+                <ul>
+                    <li>Start the timer and leave the app before it completes</li>
+                    <li>A push notification will be sent to your device when time expires</li>
+                    <li>Server endpoint receives the push request via APNs</li>
+                    <li>Check your notification logs below for confirmation</li>
+                </ul>
+            </section>
+        </main>
+
+        <footer>
+            <p>Apple Push API Tester • Local Development</p>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
